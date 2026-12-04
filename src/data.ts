@@ -189,6 +189,22 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Node.js', 'Cryptography'],
     group: 'apps',
   },
+  {
+    repo: 'ember-drover',
+    title: 'Ember Drover',
+    summary: 'A small browser game about herding drifting embers home before the night runs out. Canvas and TypeScript, no backend.',
+    stack: ['TypeScript', 'Canvas', 'Vite'],
+    demo: `https://${GITHUB_USER}.github.io/ember-drover/`,
+    group: 'apps',
+  },
+  {
+    repo: 'pixel-duel',
+    title: 'Pixel Duel',
+    summary: 'An original 16-bit style fighting game for two players on one keyboard or one against the CPU, with specials, combos and finishers. Sprites drawn in code, sound synthesized.',
+    stack: ['TypeScript', 'Canvas', 'Web Audio'],
+    demo: `https://${GITHUB_USER}.github.io/pixel-duel/`,
+    group: 'apps',
+  },
 ];
 
 export const groups: Record<Project['group'], string> = {
