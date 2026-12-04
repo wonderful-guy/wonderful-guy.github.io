@@ -1,0 +1,24 @@
+{
+  "name": "wonderful-guy.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio site of Roman Baranov, full-stack engineer building payment systems.",
+  "license": "MIT",
+  "author": "Roman Baranov",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
