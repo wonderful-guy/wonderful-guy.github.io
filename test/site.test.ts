@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { profile, projects, tipme } from '../src/data.js';
 import { esc, orderedProjects, projectCard, render404, renderPage, repoUrl } from '../src/render.js';
@@ -43,16 +44,29 @@ describe('portfolio page', () => {
     expect(text).not.toMatch(/\b(blazing|seamless|cutting-edge|revolutionary|robust|world-class)\b/i);
   });
 
-  it('is small and needs no JavaScript', () => {
-    expect(html).not.toMatch(/<script/i);
-    expect(Buffer.byteLength(html)).toBeLessThan(40_000);
+  it('is small, self-contained and readable without JavaScript', () => {
+    expect(html.match(/<script/gi)?.length).toBe(1);
+    expect(html).not.toMatch(/<script[^>]+src=/i);
+    expect(html).not.toMatch(/<link[^>]+stylesheet/i);
+    expect(html).toContain('class="no-js"');
+    expect(Buffer.byteLength(html)).toBeLessThan(60_000);
+  });
+
+  it('offers a filter button for every group and for live demos', () => {
+    for (const f of ['all', 'fintech', 'tools', 'apps', 'demo']) expect(html).toContain(`data-filter="${f}"`);
+    expect(html.match(/<li class="card/g)?.length).toBe(projects.length);
   });
 
   it('has the basics for accessibility and sharing', () => {
-    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<html lang="en"');
     expect(html).toMatch(/<meta name="viewport"/);
     expect(html).toMatch(/<meta name="description" content="[^"]{40,}"/);
-    expect(html).toContain('prefers-color-scheme:dark');
+    expect(html).toContain('color-scheme:light');
+    expect(html).toContain('prefers-reduced-motion:reduce');
+  });
+
+  it('has a screenshot file for every project that shows one', () => {
+    for (const p of projects.filter((x) => x.shot)) expect(existsSync(`shots/${p.repo}.jpg`), p.repo).toBe(true);
   });
 
   it('describes Tipme with concrete highlights', () => {
@@ -71,7 +85,7 @@ describe('helpers', () => {
     const card = projectCard({ repo: 'x', title: 'X <y>', summary: 's', stack: ['A', 'B'], demo: 'https://wonderful-guy.github.io/x/', group: 'apps' });
     expect(card).toContain('X &lt;y&gt;');
     expect(card).toContain('>Live demo<');
-    expect(card).toContain('A · B');
+    expect(card).toContain('<span class="chip">A</span><span class="chip">B</span>');
   });
 
   it('renders a 404 page', () => {

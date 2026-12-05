@@ -14,6 +14,8 @@ export interface Project {
   /** Live demo URL, if the project has one. */
   demo?: string;
   group: 'fintech' | 'tools' | 'apps';
+  /** True when the repo has docs/screenshot.png to show on the card. */
+  shot?: boolean;
   /** Shown first in its group. */
   featured?: boolean;
 }
@@ -58,6 +60,7 @@ export const skills: { area: string; items: string }[] = [
 export const projects: Project[] = [
   {
     repo: 'stripe-connect-starter',
+    shot: true,
     title: 'Stripe Connect starter',
     summary: 'Clone-and-run marketplace on Stripe Connect: seller onboarding, payments with platform fees and tips, refunds, disputes, payouts, idempotent webhooks and a ledger. Works offline in demo mode.',
     stack: ['TypeScript', 'Express', 'React', 'Stripe', 'SQLite'],
@@ -82,6 +85,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'wallet-service',
+    shot: true,
     title: 'Wallet service',
     summary: 'Digital wallet backend and UI: top-ups, P2P transfers, card-style holds, withdrawals, limits and idempotency keys, on a Postgres ledger.',
     stack: ['TypeScript', 'PostgreSQL', 'React', 'Docker'],
@@ -89,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'payment-risk-engine',
+    shot: true,
     title: 'Payment risk engine',
     summary: 'Explainable fraud scoring with velocity, card testing and geo rules, a review queue, an optional LLM second opinion on masked data, and a simulator with precision and recall.',
     stack: ['TypeScript', 'Node.js', 'React', 'SQLite'],
@@ -96,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'freelance-tax-planner',
+    shot: true,
     title: 'Freelance tax planner',
     summary: 'US quarterly estimated tax calculator for freelancers and tipped workers, with 2025 and 2026 IRS numbers and due-date reminders.',
     stack: ['TypeScript', 'React'],
@@ -104,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'react-money-ui',
+    shot: true,
     title: 'react-money-ui',
     summary: 'Money input with exact parsing and stable caret, tip picker and POS keypad for React.',
     stack: ['TypeScript', 'React'],
@@ -112,6 +119,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'options-lab',
+    shot: true,
     title: 'Options lab',
     summary: 'Option pricing from scratch: Black-Scholes and Greeks, binomial trees, Monte Carlo with variance reduction, implied volatility and a strategy builder.',
     stack: ['TypeScript', 'React', 'Numerical methods'],
@@ -156,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'login-guard',
+    shot: true,
     title: 'login-guard',
     summary: 'Login security built by hand: scrypt, TOTP 2FA, recovery codes, rate limits, breached-password checks, sessions and an audit log.',
     stack: ['TypeScript', 'Node.js', 'SQLite'],
@@ -163,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'pulse-analytics',
+    shot: true,
     title: 'Pulse analytics',
     summary: 'Self-hosted, cookie-free web analytics with a small tracker, funnels, UTM reports and CSV export.',
     stack: ['TypeScript', 'Node.js', 'React', 'SQLite'],
@@ -170,6 +180,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'keyword-lab',
+    shot: true,
     title: 'Keyword lab',
     summary: 'Keyword research and content planning: imports Search Console and Keyword Planner data, classifies intent, clusters topics and drafts content briefs.',
     stack: ['TypeScript', 'React', 'SQLite'],
@@ -177,6 +188,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'store-locator',
+    shot: true,
     title: 'Store locator',
     summary: 'Nearby store search on a hand-written geohash index, with open-now across time zones, a map UI and an embeddable widget.',
     stack: ['TypeScript', 'Leaflet', 'SQLite'],
@@ -184,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'meshchat',
+    shot: true,
     title: 'meshchat',
     summary: 'Serverless, end-to-end encrypted chat over a local mesh network, with multi-hop relay and store-and-forward.',
     stack: ['TypeScript', 'Node.js', 'Cryptography'],
@@ -191,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'ember-drover',
+    shot: true,
     title: 'Ember Drover',
     summary: 'A small browser game about herding drifting embers home before the night runs out. Canvas and TypeScript, no backend.',
     stack: ['TypeScript', 'Canvas', 'Vite'],
@@ -199,6 +213,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'pixel-duel',
+    shot: true,
     title: 'Pixel Duel',
     summary: 'An original 16-bit style fighting game for two players on one keyboard or one against the CPU, with specials, combos and finishers. Sprites drawn in code, sound synthesized.',
     stack: ['TypeScript', 'Canvas', 'Web Audio'],

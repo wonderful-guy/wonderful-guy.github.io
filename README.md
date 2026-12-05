@@ -2,7 +2,7 @@
 
 My portfolio site: [wonderful-guy.github.io](https://wonderful-guy.github.io).
 
-One static HTML page, no JavaScript, no framework. The content lives in [src/data.ts](src/data.ts), the markup in [src/render.ts](src/render.ts), and a small build script writes `dist/index.html`. GitHub Actions builds and deploys it to GitHub Pages on every push to `main`.
+One static HTML page with no framework and no external requests. A small inline script adds the project filter and scroll animations; the page reads fine with scripts off. The content lives in [src/data.ts](src/data.ts), the markup in [src/render.ts](src/render.ts), and a small build script writes `dist/index.html`. GitHub Actions builds and deploys it to GitHub Pages on every push to `main`.
 
 ## Run it locally
 
@@ -44,7 +44,7 @@ npm start              # http://localhost:4321
 npm test
 ```
 
-The tests check that every project links to its repo, that there is no phone number, street address or personal email on the page, and that the page stays small and script-free.
+The tests check that every project links to its repo, that there is no phone number, street address or personal email on the page, and that the page stays small and self-contained.
 
 ## Deploy your own copy
 
