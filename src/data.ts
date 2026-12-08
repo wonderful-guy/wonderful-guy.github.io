@@ -135,6 +135,20 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    repo: 'wonderful-seo',
+    title: 'wonderful-seo',
+    summary: 'SEO for React: default config in the root, per-page overrides, every meta, Open Graph, Twitter and JSON-LD tag, and a development audit that logs broken SEO to the console.',
+    stack: ['TypeScript', 'React', 'Next.js', 'npm package'],
+    group: 'tools',
+  },
+  {
+    repo: 'wonderful-gtm',
+    title: 'wonderful-gtm',
+    summary: 'Google Tag Manager for React: one provider in the root tracks every form submission on the site, with manual tracking, page views and Consent Mode v2.',
+    stack: ['TypeScript', 'React', 'Next.js', 'npm package'],
+    group: 'tools',
+  },
+  {
     repo: 'expo-offline-queue',
     title: 'expo-offline-queue',
     summary: 'Persistent offline job queue for React Native and Expo that keeps one idempotency key per job, so retries never double charge.',
