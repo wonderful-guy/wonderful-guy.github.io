@@ -87,10 +87,6 @@ h1{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.035em;ma
 .btn.sm{padding:6px 13px;font-size:.85rem}
 .btn svg{transition:transform .22s var(--ease)}
 .btn:hover .go{transform:translateX(3px)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0;padding:0;list-style:none}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);padding:18px 20px;box-shadow:var(--s1)}
-.stat b{display:block;font-size:1.9rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat span{font-size:.85rem;color:var(--muted)}
 section{padding-block:44px 20px}
 h2{font-size:1.6rem;letter-spacing:-.025em;margin:0 0 6px}
 .lead{color:var(--muted);margin:0 0 22px;max-width:640px}
@@ -146,7 +142,7 @@ footer p{margin:0}
 .js .reveal{opacity:0;transform:translateY(14px)}
 .js .reveal.in{opacity:1;transform:none;transition:opacity .5s var(--ease) var(--d,0ms),transform .5s var(--ease) var(--d,0ms),box-shadow .22s var(--ease),border-color .22s var(--ease)}
 .js .card.reveal.in:hover{transform:translateY(-3px)}
-@media (max-width:720px){.top nav a:not(.keep){display:none}.hero{padding-block:44px 24px}.stats{grid-template-columns:1fr 1fr}.ticks{grid-template-columns:1fr}.feature{padding:22px}.filters{border-radius:20px}}
+@media (max-width:720px){.top nav a:not(.keep){display:none}.hero{padding-block:44px 24px}.ticks{grid-template-columns:1fr}.feature{padding:22px}.filters{border-radius:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 `;
 
@@ -163,9 +159,6 @@ btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('da
 live.textContent=cards.filter(function(c){return!c.hidden}).length+' projects shown'}
 btns.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-filter');
 if(d.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.startViewTransition(function(){apply(f)});else apply(f)})});
-var nums=[].slice.call(d.querySelectorAll('[data-count]'));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)nums.forEach(function(el){var to=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||'',t0=performance.now();
-(function step(t){var p=Math.min(1,(t-t0)/900),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)})(t0)});
 })();
 `;
 
@@ -178,12 +171,6 @@ export function renderPage(): string {
     ['tools', 'Developer tools', projects.filter((p) => p.group === 'tools').length],
     ['apps', 'Other', projects.filter((p) => p.group === 'apps').length],
     ['demo', 'Live demos', demos],
-  ];
-  const stats: [number, string, string][] = [
-    [13, '+', 'years building products'],
-    [projects.length, '', 'open source projects'],
-    [demos, '', 'live demos to try'],
-    [1, '', 'payments platform shipped solo'],
   ];
 
   const description = `${profile.name}: ${profile.role.toLowerCase()} building payment systems with TypeScript, React Native, Node.js and Postgres.`;
@@ -214,7 +201,6 @@ export function renderPage(): string {
 <p class="role">${esc(profile.role)} · ${esc(profile.location)}</p>
 <p class="intro">${esc(profile.intro)}</p>
 <p class="cta"><a class="btn primary" href="#projects">See the projects<span class="go">${ICON.arrow}</span></a>${profile.links.map((l) => `<a class="btn" href="${esc(l.href)}" rel="noopener">${esc(l.label)}</a>`).join('')}</p>
-<ul class="stats">${stats.map(([n, suf, label]) => `<li class="stat reveal"><b data-count="${n}" data-suffix="${suf}">${n}${suf}</b><span>${esc(label)}</span></li>`).join('')}</ul>
 </header>
 
 <section id="work" class="wrap" aria-labelledby="work-h">
